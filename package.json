@@ -1,0 +1,47 @@
+{
+  "name": "predator-paint",
+  "version": "4.0.0",
+  "description": "AI-Native Desktop Game UI, Vector, Logo & Interactive Prototyping Studio with Bidirectional MCP Server",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev:vite": "vite --port 5179 --strictPort",
+    "dev:electron": "wait-on http://127.0.0.1:5179 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5179 electron .",
+    "dev": "npm run build:main && npm run mcp:build && concurrently -k \"npm:dev:vite\" \"npm:dev:electron\"",
+    "build:renderer": "vite build",
+    "build:main": "tsup electron/main.ts electron/preload.ts --out-dir dist-electron --format cjs --external electron --sourcemap",
+    "mcp:build": "tsup mcp-server/src/index.ts --out-dir dist-mcp --format cjs --sourcemap",
+    "build": "npm run build:renderer && npm run build:main && npm run mcp:build",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.11.0",
+    "fflate": "^0.8.3",
+    "ffmpeg-static": "^5.3.0",
+    "immer": "^10.1.1",
+    "lucide-react": "^0.511.0",
+    "paper": "^0.12.18",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ws": "^8.18.2",
+    "zod": "^3.25.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^36.3.2",
+    "jsdom": "^26.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "wait-on": "^8.0.3"
+  }
+}
